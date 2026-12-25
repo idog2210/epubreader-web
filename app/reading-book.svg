@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 154">
+  <style>
+    .leaf { transform-origin: 120px 80px; opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .leaf { animation: turn 3.2s ease-in-out infinite both; }
+      .second { animation-delay: .32s; }
+      .third { animation-delay: .66s; }
+    }
+    /* A Hebrew page lifts from the left, bows at the spine and settles right. */
+    @keyframes turn {
+      0% { opacity: 0; transform: scaleX(1); }
+      3% { opacity: 1; }
+      14% { transform: skewY(13deg) scaleX(.76); }
+      24% { transform: skewY(21deg) scaleX(.035); }
+      25% { transform: skewY(-21deg) scaleX(-.035); }
+      35% { transform: skewY(-13deg) scaleX(-.76); }
+      47% { opacity: 1; transform: scaleX(-1); }
+      50%,100% { opacity: 0; transform: scaleX(-1); }
+    }
+  </style>
+  <defs>
+    <linearGradient id="paper">
+      <stop stop-color="#f6ebd3"/><stop offset=".13" stop-color="#fffaf0"/>
+      <stop offset=".75" stop-color="#fffdf6"/><stop offset="1" stop-color="#ddcdad"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#241b10" stop-opacity=".33"/><stop offset="1" stop-color="#241b10" stop-opacity="0"/>
+    </radialGradient>
+    <g id="page">
+      <path fill="url(#paper)" stroke="#ae9976" stroke-width="1.3" d="M120 47Q80 22 30 37v80q50-15 90 10Z"/>
+      <path fill="none" stroke="#8f7c61" stroke-width="2.3" stroke-linecap="round" opacity=".65"
+        d="M103 62q-26-11-59-5m59 15q-26-11-59-5m59 15q-26-11-59-5m59 15q-26-11-59-5m59 15q-14-6-31-7"/>
+    </g>
+  </defs>
+  <ellipse fill="url(#shadow)" cx="120" cy="132" rx="119" ry="19"/>
+  <path fill="#294c48" stroke="#183532" stroke-width="2" stroke-linejoin="round" d="M17 44q55-17 103 7 48-24 103-7v86q-52-14-95 7h-16q-43-21-95-7Z"/>
+  <path fill="#ddc9a3" stroke="#bba27b" d="M23 41q53-18 97 8 44-26 97-8v82q-53-15-97 9-44-24-97-9Z"/>
+  <use href="#page"/>
+  <use href="#page" transform="translate(240 0) scale(-1 1)"/>
+  <path fill="#b95436" d="M181 32h13v105l-6.5-7-6.5 7Z"/>
+  <g>
+    <g class="leaf third"><use href="#page"/></g>
+    <g class="leaf second"><use href="#page"/></g>
+    <g class="leaf"><use href="#page"/></g>
+  </g>
+</svg>
