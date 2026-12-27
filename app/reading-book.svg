@@ -1,22 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 154">
   <style>
-    .leaf { transform-origin: 120px 80px; opacity: 0; }
-    @media (prefers-reduced-motion: no-preference) {
-      .leaf { animation: turn 3.2s ease-in-out infinite both; }
-      .second { animation-delay: .32s; }
-      .third { animation-delay: .66s; }
-    }
-    /* A Hebrew page lifts from the left, bows at the spine and settles right. */
-    @keyframes turn {
-      0% { opacity: 0; transform: scaleX(1); }
-      3% { opacity: 1; }
-      14% { transform: skewY(13deg) scaleX(.76); }
-      24% { transform: skewY(21deg) scaleX(.035); }
-      25% { transform: skewY(-21deg) scaleX(-.035); }
-      35% { transform: skewY(-13deg) scaleX(-.76); }
-      47% { opacity: 1; transform: scaleX(-1); }
-      50%,100% { opacity: 0; transform: scaleX(-1); }
-    }
+    @media (prefers-reduced-motion: reduce) { .leaf { display: none; } }
   </style>
   <defs>
     <linearGradient id="paper">
@@ -38,9 +22,17 @@
   <use href="#page"/>
   <use href="#page" transform="translate(240 0) scale(-1 1)"/>
   <path fill="#b95436" d="M181 32h13v105l-6.5-7-6.5 7Z"/>
-  <g>
-    <g class="leaf third"><use href="#page"/></g>
-    <g class="leaf second"><use href="#page"/></g>
-    <g class="leaf"><use href="#page"/></g>
-  </g>
+  <!-- The spine stays pinned while the free edge rises and the paper bows. -->
+  <path class="leaf" fill="url(#paper)" stroke="#ae9976" stroke-width="1.2"
+        d="M120 47Q80 22 30 37L30 117Q80 102 120 127Z">
+    <animate attributeName="d" dur="1.65s" repeatCount="indefinite"
+      calcMode="spline" keyTimes="0;.45;.9;1"
+      keySplines=".42 0 .72 .55;.28 .45 .58 1;0 0 1 1"
+      values="M120 47Q80 22 30 37L30 117Q80 102 120 127Z;
+              M120 47Q101 18 120 4L120 84Q101 98 120 127Z;
+              M120 47Q160 22 210 37L210 117Q160 102 120 127Z;
+              M120 47Q160 22 210 37L210 117Q160 102 120 127Z"/>
+    <animate attributeName="opacity" dur="1.65s" repeatCount="indefinite"
+      values="0;1;1;0;0" keyTimes="0;.12;.76;.9;1"/>
+  </path>
 </svg>

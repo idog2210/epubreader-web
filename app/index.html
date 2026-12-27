@@ -8,16 +8,20 @@
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src data: blob:; frame-src blob:; connect-src 'self' https://eroxfjcgbkrxkesysbwy.supabase.co http://localhost:5173 ws://localhost:5173; object-src 'none'; base-uri 'self'; form-action 'none';"
-    />
+    />
     <title>Hebrew EPUB Reader</title>
-    <script type="module" crossorigin src="./assets/index-DFq_L1-G.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D5fBHE6H.css">
+    <script type="module" crossorigin src="./assets/index-MnkWdTR7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DVaK6Uel.css">
   </head>
   <body>
     <div id="root">
-      <main class="startup-sync">
+      <main class="startup-sync" dir="rtl">
         <img src="./reading-book.svg" width="168" height="108" alt="" />
-        <strong role="status">&#x5D8;&#x5D5;&#x5E2;&#x5DF; &#x5D0;&#x5EA; &#x5D4;&#x5E1;&#x5E4;&#x5E8;&#x5D9;&#x5D9;&#x5D4;&hellip;</strong>
+        <strong id="startup-label" role="status">&#x5D8;&#x5D5;&#x5E2;&#x5DF; &#x5D0;&#x5EA; &#x5D4;&#x5E1;&#x5E4;&#x5E8;&#x5D9;&#x5D9;&#x5D4;&hellip;</strong>
+        <div class="startup-progress">
+          <progress aria-labelledby="startup-label" value="0" max="100"></progress>
+          <span dir="ltr">0%</span>
+        </div>
       </main>
     </div>
   </body>
